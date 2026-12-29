@@ -27,6 +27,8 @@ final class DocsCatalog
         ['page' => 'concepts/permissions', 'title' => 'Permissions', 'group' => 'Concepts', 'icon' => 'shield', 'screen' => Pages\ConceptsPermissionsPage::class],
         ['page' => 'concepts/i18n', 'title' => 'i18n', 'group' => 'Concepts', 'icon' => 'languages', 'screen' => Pages\ConceptsI18nPage::class],
         ['page' => 'concepts/tenancy', 'title' => 'Tenancy', 'group' => 'Concepts', 'icon' => 'building', 'screen' => Pages\ConceptsTenancyPage::class],
+        ['page' => 'concepts/navigation', 'title' => 'Navigation', 'group' => 'Concepts', 'icon' => 'compass', 'screen' => Pages\ConceptsNavigationPage::class],
+        ['page' => 'concepts/states-and-forms', 'title' => 'States and forms', 'group' => 'Concepts', 'icon' => 'layout-template', 'screen' => Pages\ConceptsStatesAndFormsPage::class],
         ['page' => 'fields-reference', 'title' => 'Fields reference', 'group' => 'Reference', 'icon' => 'pencil', 'screen' => Pages\FieldsReferencePage::class],
         ['page' => 'layouts-reference', 'title' => 'Layouts reference', 'group' => 'Reference', 'icon' => 'layout', 'screen' => Pages\LayoutsReferencePage::class],
         ['page' => 'api-reference', 'title' => 'API reference', 'group' => 'Reference', 'icon' => 'code', 'screen' => Pages\ApiReferencePage::class],
