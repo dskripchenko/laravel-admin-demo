@@ -20,7 +20,7 @@ class AccessSeeder extends Seeder
     public const ROLES = [
         'editor' => [
             'name' => 'Editor',
-            'description' => 'Manages the catalog, the blog and the boards. No orders, customers or system sections.',
+            'description' => 'Manages the catalog, the blog, the boards and the budgets. No orders, customers or system sections.',
             'permissions' => [
                 'admin.products.*',
                 'admin.product-categories.*',
@@ -30,6 +30,7 @@ class AccessSeeder extends Seeder
                 'admin.authors.*',
                 'admin.media.*',
                 'admin.boards.*',
+                'admin.plans.*',
             ],
         ],
         'viewer' => [

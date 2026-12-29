@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             ShopSeeder::class,
             BlogSeeder::class,
             BoardSeeder::class,
+            PlanSeeder::class,
             ActivitySeeder::class,
             NotificationSeeder::class,
             SystemSeeder::class,

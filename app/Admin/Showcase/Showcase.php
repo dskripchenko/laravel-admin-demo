@@ -13,6 +13,7 @@ final class Showcase
     public const GROUPS = [
         Dashboards\DashboardsGroup::class,
         Forms\FormsGroup::class,
+        Spreadsheets\SheetsGroup::class,
         Grids\GridsGroup::class,
         Layouts\LayoutsGroup::class,
         Actions\ActionsGroup::class,

@@ -104,8 +104,8 @@ with a note.
 
 ### Showcase screens
 
-The showcase is split into groups (Dashboards, Forms, Grids, Layouts, Actions,
-Navigation, Notifications); each lives in its own directory under
+The showcase is split into groups (Dashboards, Forms, Spreadsheets, Grids,
+Layouts, Actions, Navigation, Notifications); each lives in its own directory under
 `app/Admin/Showcase` with a `*Group` class that lists its screens in reading
 order, and `Showcase::GROUPS` orders the groups.
 
