@@ -33,6 +33,12 @@ of laravel-admin.
   modal forms, responses, background jobs, permission-gated buttons),
   Navigation (a nested menu, badges, query parameters) and Notifications
   (toasts, the notification centre, callouts, error states).
+- The Spreadsheets group: the `Sheet` field as a full editor (formulas, number
+  and conditional formats, validation, charts, `.xlsx` and CSV files, named
+  cells), as a form input, a read-only report, a timesheet and a `SheetEntry`
+  on a view page, and in a column of a resource (budgets by department, with
+  their own `admin.plans.*` permissions). The sample workbooks live in
+  `resources/showcase/sheets` in English and Russian.
 - The Russian-only documentation pages: recipes, the HTTP API, the sister
   packs and the contributing guide.
 - Landing screenshots in the light and the dark theme.
