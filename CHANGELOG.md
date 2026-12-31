@@ -14,6 +14,14 @@ The demo is rebuilt from scratch as the public showcase and documentation site
 of laravel-admin.
 
 ### Added
+- The mascot, the wiki and the process screens of the sister packs: the mascot
+  (laravel-admin-mascot ^1.5) with its page, settings and help, a wiki space
+  about the stand whose pages are the help of screens (laravel-admin-wiki ^0.3),
+  and the Processes section (laravel-admin-process ^1.3) with an
+  order-fulfilment process, thirteen seeded instances and two open incidents.
+  The core is raised to ^1.87, and laravel-telemetry ^0.2 feeds the mascot's
+  remarks about slow requests. The Support role operates the processes; the
+  Editor edits the wiki.
 - A fresh Laravel 13 application on laravel-admin ^1.37 with the starter, health,
   jobs, pulse and media packs.
 - A demo shop (category tree, products with images, customers, orders with a

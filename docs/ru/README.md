@@ -15,6 +15,14 @@
   `vendor/dskripchenko/laravel-admin/docs/{en,ru}`, показывается через
   `Layout::markdown()` на текущем языке панели; ссылки между страницами
   остаются внутри панели, у каждой страницы — кнопка «Править на GitHub».
+- **Пакеты-спутники в работе.** Заказы идут как процесс
+  ([laravel-admin-process](https://github.com/dskripchenko/laravel-admin-process):
+  диаграмма, чего ждёт каждый заказ, два инцидента для разбора), небольшая вики
+  о стенде, чьи страницы служат и справкой экранов
+  ([laravel-admin-wiki](https://github.com/dskripchenko/laravel-admin-wiki)), и маскот
+  в углу ([laravel-admin-mascot](https://github.com/dskripchenko/laravel-admin-mascot)),
+  в меню которого открывается эта справка. Администратор слышит и замечания о
+  медленных запросах ([laravel-telemetry](https://github.com/dskripchenko/laravel-telemetry)).
 - **Витрина**: каждый пример показывает PHP, который его построил.
 - **Демо-режим**: вход в один клик за Администратора, Редактора или
   Наблюдателя, защита от изменений, баннер с обратным отсчётом до сброса.
@@ -37,7 +45,7 @@ php artisan serve
 | Роль | Email | Пароль | Что может |
 |---|---|---|---|
 | Администратор | `admin@demo.test` | `demo` | Всё, включая пользователей и роли |
-| Редактор | `editor@demo.test` | `demo` | Только каталог, блог и медиатека |
+| Редактор | `editor@demo.test` | `demo` | Каталог, блог, доски и вики |
 | Наблюдатель | `viewer@demo.test` | `demo` | Все разделы, только чтение (`admin.*.view`) |
 
 Аккаунты и роли описаны в `config/demo.php` и создаются

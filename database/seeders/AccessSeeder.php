@@ -20,7 +20,7 @@ class AccessSeeder extends Seeder
     public const ROLES = [
         'editor' => [
             'name' => 'Editor',
-            'description' => 'Manages the catalog, the blog, the boards and the budgets. No orders, customers or system sections.',
+            'description' => 'Manages the catalog, the blog, the boards, the wiki and the budgets. No orders, customers or system sections.',
             'permissions' => [
                 'admin.products.*',
                 'admin.product-categories.*',
@@ -31,6 +31,8 @@ class AccessSeeder extends Seeder
                 'admin.media.*',
                 'admin.boards.*',
                 'admin.plans.*',
+                'admin.wiki.*',
+                'admin.mascot.view',
             ],
         ],
         'viewer' => [
@@ -40,8 +42,16 @@ class AccessSeeder extends Seeder
         ],
         'support' => [
             'name' => 'Support',
-            'description' => 'Works with orders and customers, and draws on the boards.',
-            'permissions' => ['admin.orders.*', 'admin.customers.*', 'admin.products.view', 'admin.boards.*'],
+            'description' => 'Works with orders and customers, operates the order processes and draws on the boards.',
+            'permissions' => [
+                'admin.orders.*',
+                'admin.customers.*',
+                'admin.products.view',
+                'admin.boards.*',
+                'admin.process.*',
+                'admin.wiki.view',
+                'admin.mascot.view',
+            ],
         ],
     ];
 

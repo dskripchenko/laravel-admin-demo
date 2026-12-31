@@ -25,7 +25,7 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
-/public/vendor/admin
+/public/vendor
 /composer.lock
 /tests/e2e/screenshots
 /storage/*.sqlite

@@ -176,7 +176,6 @@
     "Cards and splits": "Карточки и сплиты",
     "Cards with colours, icons and trends": "Карточки с цветом, иконкой и динамикой",
     "Cards, PayPal and invoices for companies.": "Карты, PayPal и счёт для компаний.",
-    "Catalog, blog and boards": "Каталог, блог и доски",
     "Catalog sync": "Синхронизация каталога",
     "Categories": "Категории",
     "Category": "Категория",
@@ -1254,5 +1253,10 @@
     "Department": "Отдел",
     "Year": "Год",
     "budget": "бюджет",
-    "Open the budgets": "Открыть бюджеты"
+    "Open the budgets": "Открыть бюджеты",
+    "Processes": "Процессы",
+    "Definitions": "Определения",
+    "Wiki": "Вики",
+    "Mascot settings": "Настройки маскота",
+    "Catalog, blog, boards and wiki": "Каталог, блог, доски и вики"
 }

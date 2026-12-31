@@ -118,7 +118,8 @@ class SystemPagesTest extends DemoTestCase
         // The queue check's warnings during the blog reindex need the database
         // queue as the default connection, as on the stand; tests run on sync.
         $this->assertTrue(HealthResultRecord::query()->where('ran_at', '<', Carbon::now()->subDays(6))->exists());
-        $this->assertSame(4, HealthResultRecord::query()->distinct()->count('check_id'));
+        // The four checks of the stand and the four the process pack adds (incidents, unknown effects, overdue timers, standing queues).
+        $this->assertSame(8, HealthResultRecord::query()->distinct()->count('check_id'));
         $this->assertGreaterThan(0, DB::table('jobs')->count(), 'the newsletter still has chunks to send');
     }
 }

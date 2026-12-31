@@ -22,8 +22,8 @@ use Illuminate\Support\ServiceProvider;
 
 /**
  * Everything the panel shows: the demo shop and blog, the boards, the
- * showcase, the documentation and the system sections of the sister
- * packages — and the menu that ties them together.
+ * showcase, the documentation, the processes, the wiki and the system
+ * sections of the sister packages — and the menu that ties them together.
  */
 class AdminServiceProvider extends ServiceProvider
 {
@@ -82,6 +82,15 @@ class AdminServiceProvider extends ServiceProvider
             ]))
             // The collaborative boards of dskripchenko/laravel-admin-board.
             ->add(MenuNode::resource('boards')->label('Boards')->icon('palette'))
+            // The order-fulfilment process of dskripchenko/laravel-admin-process.
+            ->add(MenuNode::make('processes', 'Processes')->icon('git-branch')->children([
+                MenuNode::resource('process-instances'),
+                MenuNode::resource('process-incidents'),
+                MenuNode::resource('process-definitions')->label('Definitions'),
+            ]))
+            // The wiki of dskripchenko/laravel-admin-wiki and the mascot's own page.
+            ->add(MenuNode::screen('wiki')->label('Wiki')->icon('book-marked')->permissions('admin.wiki.view'))
+            ->add(MenuNode::screen('mascot')->icon('smile')->permissions('admin.mascot.view'))
             ->add($this->docsMenu())
             ->add(MenuNode::make('system', 'System')->icon('settings')->children([
                 MenuNode::resource('system-users'),
@@ -93,6 +102,7 @@ class AdminServiceProvider extends ServiceProvider
                     MenuNode::resource('system-job-batches'),
                 ]),
                 MenuNode::dashboard('telemetry')->label('Telemetry')->icon('activity'),
+                MenuNode::make('mascot-settings', 'Mascot settings')->icon('smile')->url('/settings/mascot')->permissions('admin.mascot.settings.view'),
                 MenuNode::resource('system-pulse-samples'),
             ]));
     }
