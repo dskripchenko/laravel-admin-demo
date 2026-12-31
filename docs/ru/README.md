@@ -21,7 +21,7 @@
   о стенде, чьи страницы служат и справкой экранов
   ([laravel-admin-wiki](https://github.com/dskripchenko/laravel-admin-wiki)), и маскот
   в углу ([laravel-admin-mascot](https://github.com/dskripchenko/laravel-admin-mascot)),
-  в меню которого открывается эта справка. Администратор слышит и замечания о
+  в меню которого открываются эта справка и личные заметки (на стенде только чтение). Администратор слышит и замечания о
   медленных запросах ([laravel-telemetry](https://github.com/dskripchenko/laravel-telemetry)).
 - **Витрина**: каждый пример показывает PHP, который его построил.
 - **Демо-режим**: вход в один клик за Администратора, Редактора или

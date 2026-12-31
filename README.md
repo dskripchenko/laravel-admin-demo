@@ -21,7 +21,7 @@ a Laravel 13 application whose admin panel *is* the documentation site.
   ([laravel-admin-wiki](https://github.com/dskripchenko/laravel-admin-wiki)), and
   the mascot in the corner
   ([laravel-admin-mascot](https://github.com/dskripchenko/laravel-admin-mascot)),
-  whose menu opens that help. The Administrator also hears the remarks about slow
+  whose menu opens that help and the personal notes (read-only on the stand). The Administrator also hears the remarks about slow
   requests ([laravel-telemetry](https://github.com/dskripchenko/laravel-telemetry)).
 - **A showcase** where every example screen shows the PHP that built it.
 - **Demo mode**: one-click Administrator / Editor / Viewer accounts, read-only

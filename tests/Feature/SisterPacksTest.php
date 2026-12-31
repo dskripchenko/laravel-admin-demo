@@ -9,6 +9,7 @@ use Dskripchenko\LaravelAdminWiki\Services\PageHelp;
 use Dskripchenko\LaravelProcessEngine\Facades\Processes;
 use Dskripchenko\ProcessEngine\Actor;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 /**
  * The processes, the wiki and the mascot added by the sister packages: after
@@ -114,5 +115,17 @@ class SisterPacksTest extends DemoTestCase
         $this->loginAs('editor');
         $this->assertContains('screen.mascot', $this->menuKeys());
         $this->assertNotContains('mascot-settings', $this->menuKeys());
+    }
+
+    public function test_the_personal_notes_are_readable_and_take_no_writes_on_the_stand(): void
+    {
+        $this->loginAs('editor');
+
+        $this->assertTrue(Schema::hasTable('admin_mascot_notes'));
+        $this->getJson('/api/admin/mascot_notes/index')->assertOk();
+        $this->postJson('/api/admin/mascot_notes/store', ['text' => 'A note'])
+            ->assertForbidden()
+            ->assertJsonPath('payload.errorKey', 'demo_readonly');
+        $this->assertSame(0, DB::table('admin_mascot_notes')->count());
     }
 }
