@@ -24,6 +24,7 @@ jobs:
   deploy:
     if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     environment:
       name: demo
       url: https://${{ vars.DEMO_DOMAIN }}
@@ -66,16 +67,27 @@ jobs:
           install -m 700 -d ~/.ssh
           printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
           ssh-keyscan -H "${HOST#*@}" >> ~/.ssh/known_hosts 2>/dev/null
-          SSH="ssh -i ~/.ssh/id_deploy $HOST"
-          scp -i ~/.ssh/id_deploy deploy/compose.yaml deploy/Caddyfile "$HOST":/opt/demo/
+          OPTS="-o ConnectTimeout=20 -o ServerAliveInterval=15 -o ServerAliveCountMax=4"
+          SSH="ssh -i ~/.ssh/id_deploy $OPTS $HOST"
+          scp -i ~/.ssh/id_deploy $OPTS deploy/compose.yaml deploy/Caddyfile "$HOST":/opt/demo/
           # The registry token goes over stdin, never into a command line.
           printf '%s' "$GHCR_TOKEN" | $SSH "docker login ghcr.io -u ${{ github.actor }} --password-stdin"
           $SSH "cd /opt/demo && printf 'DEMO_DOMAIN=%s\nDEMO_IMAGE=%s\n' '$DOMAIN' '${{ env.IMAGE }}:$TAG' > .env \
             && docker compose pull --quiet && docker compose up -d --remove-orphans \
             && docker image prune -af --filter 'until=72h' >/dev/null; docker logout ghcr.io >/dev/null"
-          # Every start is a reset (seeding takes a while): wait for the health check.
+          # Every start is a reset (seeding takes a while): wait for the health check
+          # on the server itself. The runner's route to port 443 is not always open,
+          # and a curl without limits used to hang this step for the whole job.
           for i in $(seq 1 40); do
-            if curl -fsS "https://$DOMAIN/up" >/dev/null; then echo "up"; exit 0; fi
+            if $SSH "curl -fsS --max-time 10 --resolve $DOMAIN:443:127.0.0.1 https://$DOMAIN/up >/dev/null"; then
+              echo "up (checked on the server)"
+              if curl -fsS --connect-timeout 5 --max-time 10 "https://$DOMAIN/up" >/dev/null; then
+                echo "up (checked from the runner)"
+              else
+                echo "::warning::$DOMAIN does not answer from the runner, check the route to port 443"
+              fi
+              exit 0
+            fi
             sleep 6
           done
           $SSH "cd /opt/demo && docker compose ps && docker compose logs --tail 80 demo"
