@@ -62,6 +62,8 @@ function watch(page, role, current) {
     if (msg.type() !== 'error') return
     // A guest's login page asks who is signed in and gets 401: expected.
     if (current().endsWith('/login') && msg.text().includes('status of 401')) return
+    // The demo is read-only: the mascot's save of a hint it has shown is refused with 403 (CTL-06), and the browser logs that.
+    if (msg.text().includes('status of 403') && msg.location().url.includes('/mascot_prefs/update')) return
     problems.push({ role, url: current(), kind: 'console', detail: msg.text() })
   })
   page.on('response', (res) => {
