@@ -15,7 +15,8 @@ of laravel-admin.
 
 ### Added
 - The mascot, the wiki and the process screens of the sister packs: the mascot
-  (laravel-admin-mascot ^1.5) with its page, settings and help, a wiki space
+  (laravel-admin-mascot ^1.7) with its page, settings, help and personal notes
+  (the notes can be read but not written, because the stand is read-only), a wiki space
   about the stand whose pages are the help of screens (laravel-admin-wiki ^0.3),
   and the Processes section (laravel-admin-process ^1.3) with an
   order-fulfilment process, thirteen seeded instances and two open incidents.
