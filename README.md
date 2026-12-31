@@ -14,6 +14,15 @@ a Laravel 13 application whose admin panel *is* the documentation site.
   `vendor/dskripchenko/laravel-admin/docs/{en,ru}` is rendered by
   `Layout::markdown()` in the panel's current language, with links between
   pages kept in the panel and an "Edit on GitHub" button.
+- **The sister packs at work.** Orders run as a process
+  ([laravel-admin-process](https://github.com/dskripchenko/laravel-admin-process):
+  a diagram, what each order waits for, two incidents to settle), a small wiki
+  about the stand whose pages are also the help of screens
+  ([laravel-admin-wiki](https://github.com/dskripchenko/laravel-admin-wiki)), and
+  the mascot in the corner
+  ([laravel-admin-mascot](https://github.com/dskripchenko/laravel-admin-mascot)),
+  whose menu opens that help. The Administrator also hears the remarks about slow
+  requests ([laravel-telemetry](https://github.com/dskripchenko/laravel-telemetry)).
 - **A showcase** where every example screen shows the PHP that built it.
 - **Demo mode**: one-click Administrator / Editor / Viewer accounts, read-only
   protection, a banner with a countdown to the hourly reset.
@@ -36,7 +45,7 @@ PHP 8.4+ with `gd`, `pdo_sqlite` and `intl`; no Node.
 | Role | Email | Password | Can |
 |---|---|---|---|
 | Administrator | `admin@demo.test` | `demo` | Everything, including users and roles |
-| Editor | `editor@demo.test` | `demo` | Catalog, blog and media only |
+| Editor | `editor@demo.test` | `demo` | Catalog, blog, boards and the wiki |
 | Viewer | `viewer@demo.test` | `demo` | Every section, read-only (`admin.*.view`) |
 
 The accounts and their roles are defined in `config/demo.php` and created by
@@ -83,7 +92,9 @@ The Docker image runs both for you.
 | `app/Admin/Screens/Docs` | One screen per page (`/admin/screens/docs-concepts-menu`) and the contents page |
 | `app/Admin/Showcase` | `ShowcaseScreen` + `ShowsSource` and the example screens |
 | `app/Console/Commands/DemoResetCommand.php` | `demo:reset` |
-| `database/seeders` | The seed; `SystemSeeder`, `TelemetrySeeder` and `ActivitySeeder` replay the week behind the System pages |
+| `database/seeders` | The seed; `SystemSeeder`, `TelemetrySeeder` and `ActivitySeeder` replay the week behind the System pages, `WikiSeeder` writes the wiki and `ProcessSeeder` starts the order processes |
+| `app/Processes` | The order-fulfilment process and its effects (`config/admin-process.php` lets an operator start one by hand) |
+| `config/admin-mascot.php` | What differs on the stand: the lens on, the support link |
 | `app/Jobs` | The demo's queued jobs (harmless when retried: they deliver nothing) |
 | `app/Support/PulseRecorders.php` | Jobs and exceptions on the Telemetry dashboard |
 | `app/Http/Middleware/DemoNotice.php` | The banner text in the visitor's language and the countdown |

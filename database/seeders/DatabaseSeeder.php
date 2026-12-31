@@ -25,6 +25,8 @@ class DatabaseSeeder extends Seeder
             NotificationSeeder::class,
             SystemSeeder::class,
             TelemetrySeeder::class,
+            WikiSeeder::class,
+            ProcessSeeder::class,
         ]);
     }
 }

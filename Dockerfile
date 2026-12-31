@@ -36,6 +36,8 @@ ENV APP_ENV=production \
     CACHE_STORE=file \
     QUEUE_CONNECTION=database \
     ADMIN_DEMO=true \
+    TELEMETRY_SINK=null \
+    TELEMETRY_PAGE=false \
     SERVER_NAME=:8080
 
 VOLUME /data

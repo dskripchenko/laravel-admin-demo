@@ -28,7 +28,7 @@ return [
             'email' => 'editor@demo.test',
             'password' => $password,
             'label' => 'Editor',
-            'description' => 'Catalog, blog and boards',
+            'description' => 'Catalog, blog, boards and wiki',
         ],
         [
             'role' => 'viewer',
