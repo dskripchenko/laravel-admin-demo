@@ -215,18 +215,19 @@ class ShowcaseWidgetsTest extends DemoTestCase
         $this->loginAs('editor');
         $layout = $this->layoutOf('showcase-layouts-board');
         $this->assertStringContainsString('"type":"board"', $layout);
-        $this->assertStringContainsString('"endpoint":"\/boards\/'.$board->id.'"', $layout);
+        $this->assertStringContainsString('"endpoint":"\/board_sync"', $layout);
+        $this->assertStringContainsString('"params":{"board":'.$board->id.'}', $layout);
         $this->assertStringContainsString('"readonly":false', $layout);
 
-        $snapshot = $this->postJson("/api/admin/boards/{$board->id}/snapshot")->assertOk();
+        $snapshot = $this->postJson('/api/admin/board_sync/snapshot', ['board' => $board->id])->assertOk();
         $this->assertArrayHasKey('ideas', (array) $snapshot->json('payload.board.objects'));
-        $this->postJson("/api/admin/boards/{$board->id}/batches", ['client' => 'test-editor', 'cseq' => 1, 'ops' => [
+        $this->postJson('/api/admin/board_sync/batches', ['board' => $board->id, 'client' => 'test-editor', 'cseq' => 1, 'ops' => [
             ['k' => 'create', 'id' => 'new1', 'obj' => ['id' => 'new1', 'type' => 'sticky', 'x' => 10, 'y' => 500, 'w' => 160, 'h' => 160, 'z' => 'b0', 'color' => 'yellow', 'text' => 'Hi']],
         ]])->assertOk();
 
         $this->switchTo('viewer');
         $this->assertStringContainsString('"readonly":true', $this->layoutOf('showcase-layouts-board'));
-        $this->postJson("/api/admin/boards/{$board->id}/batches", ['client' => 'test-viewer', 'cseq' => 1, 'ops' => []])->assertForbidden();
+        $this->postJson('/api/admin/board_sync/batches', ['board' => $board->id, 'client' => 'test-viewer', 'cseq' => 1, 'ops' => []])->assertForbidden();
         $this->getJson('/api/admin/boards/meta')->assertOk();
     }
 
