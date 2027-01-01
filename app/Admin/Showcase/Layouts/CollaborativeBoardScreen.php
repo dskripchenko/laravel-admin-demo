@@ -64,7 +64,7 @@ final class CollaborativeBoardScreen extends ShowcaseScreen
                     '|---|---|',
                     '| `Layout::board()` | '.__('The core draws the editor and talks to the board\'s API through the panel\'s client').' |',
                     '| `BoardLayout::for($board)` | '.__('The package fills in the endpoint, the user, read-only and the polling interval').' |',
-                    '| `/boards/{id}/snapshot`, `batches`, `poll`, `presence` | '.__('The package stores the board, puts the changes in order and reports who is there').' |',
+                    '| `/board_sync/snapshot`, `batches`, `poll`, `presence` | '.__('The package stores the board, puts the changes in order and reports who is there').' |',
                     '| `HasBoard` | '.__('A board per record: $project->boardLayout() on its screens').' |',
                 ])),
             ]),

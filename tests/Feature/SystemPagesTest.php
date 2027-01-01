@@ -105,7 +105,8 @@ class SystemPagesTest extends DemoTestCase
                 // deleted order cannot be restored: the job stays failed.
             }
         }
-        Artisan::call('queue:work', ['connection' => 'database', '--queue' => 'high,default,low', '--stop-when-empty' => true, '--tries' => 1]);
+        // The worker counts the memory of the whole test process, and quits at its default of 128 MB after the first job.
+        Artisan::call('queue:work', ['connection' => 'database', '--queue' => 'high,default,low', '--stop-when-empty' => true, '--tries' => 1, '--memory' => 1024]);
 
         // What went wrong for good is still failed — the deleted orders and
         // the missing price lists; the rest went through.
