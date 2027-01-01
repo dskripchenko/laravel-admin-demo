@@ -15,13 +15,14 @@ of laravel-admin.
 
 ### Added
 - The mascot, the wiki and the process screens of the sister packs: the mascot
-  (laravel-admin-mascot ^1.7) with its page, settings, help and personal notes
+  (laravel-admin-mascot ^1.7.1) with its page, settings, help and personal notes
   (the notes can be read but not written, because the stand is read-only), a wiki space
   about the stand whose pages are the help of screens (laravel-admin-wiki ^0.3),
   and the Processes section (laravel-admin-process ^1.3) with an
   order-fulfilment process, thirteen seeded instances and two open incidents.
-  The core is raised to ^1.87, and laravel-telemetry ^0.2 feeds the mascot's
-  remarks about slow requests. The Support role operates the processes; the
+  The core is raised to ^1.88, where keyboard focus is a soft glow instead of
+  a solid outline (the mascot has it from 1.7.1), and laravel-telemetry ^0.2
+  feeds the mascot's remarks about slow requests. The Support role operates the processes; the
   Editor edits the wiki.
 - A fresh Laravel 13 application on laravel-admin ^1.37 with the starter, health,
   jobs, pulse and media packs.
